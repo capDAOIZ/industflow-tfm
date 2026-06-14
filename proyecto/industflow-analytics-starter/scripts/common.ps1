@@ -46,7 +46,6 @@ function Wait-Until(
 function Assert-Prerequisites([string]$PythonCommand = "python") {
     Assert-Command $PythonCommand "Install Python 3.11 or newer and add it to PATH."
     Assert-Command "docker" "Install and start Docker Desktop."
-    Assert-Command "ollama" "Install Ollama and add it to PATH."
     $versionText = (& $PythonCommand -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')").Trim()
     if ($LASTEXITCODE -ne 0 -or [version]$versionText -lt [version]"3.11") {
         throw "Python 3.11 or newer is required. Detected: $versionText"
@@ -88,17 +87,36 @@ function Start-MongoAndWait {
     } 180 3
 }
 
-function Start-OllamaAndWait {
-    Write-Step "Checking Ollama"
-    $healthy = $false
+function Test-OllamaApi {
     try {
-        $healthy = (Invoke-WebRequest -UseBasicParsing "http://localhost:11434/api/tags" -TimeoutSec 3).StatusCode -eq 200
-    } catch {}
+        return (Invoke-WebRequest -UseBasicParsing "http://localhost:11434/api/tags" -TimeoutSec 3).StatusCode -eq 200
+    } catch {
+        return $false
+    }
+}
+
+function Test-OllamaModel([string]$Model) {
+    try {
+        $response = Invoke-RestMethod "http://localhost:11434/api/tags" -TimeoutSec 3
+        $names = @($response.models | ForEach-Object { $_.name })
+        return $names -contains $Model -or $names -contains "${Model}:latest"
+    } catch {
+        return $false
+    }
+}
+
+function Start-OllamaAndWait([string]$OllamaCommand = "ollama") {
+    Write-Step "Checking Ollama"
+    $healthy = Test-OllamaApi
     if (-not $healthy) {
-        Start-Process -FilePath (Get-Command ollama).Source -ArgumentList "serve" -WindowStyle Hidden
+        $command = Get-Command $OllamaCommand -ErrorAction SilentlyContinue
+        if (-not $command) {
+            throw "Ollama executable was not found."
+        }
+        Start-Process -FilePath $command.Source -ArgumentList "serve" -WindowStyle Hidden
     }
     Wait-Until "Ollama API" {
-        (Invoke-WebRequest -UseBasicParsing "http://localhost:11434/api/tags" -TimeoutSec 3).StatusCode -eq 200
+        Test-OllamaApi
     } 90 2
 }
 

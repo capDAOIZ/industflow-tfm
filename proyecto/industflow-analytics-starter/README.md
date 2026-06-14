@@ -40,7 +40,9 @@ simulation and operational memory use writable `mip_demo*` databases.
 - **Windows 10/11** with PowerShell.
 - **Python 3.11 or newer**.
 - **Docker Desktop**, used to run MongoDB 7.
-- **Ollama**, used locally for planning, explanations and semantic embeddings.
+- **Ollama** (optional but recommended), used locally for planning,
+  explanations and semantic embeddings. The bootstrap can install it after
+  explicit confirmation; controlled fallbacks remain available without it.
 - The supplied historical data imported into the protected `mip` database.
 
 ## Quickstart

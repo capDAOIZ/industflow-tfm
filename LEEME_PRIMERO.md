@@ -8,7 +8,7 @@ históricos suministrados y las evidencias técnicas finales.
 - Windows 10 u 11 con PowerShell.
 - Python 3.11 o superior.
 - Docker Desktop.
-- Ollama.
+- Ollama es opcional y puede instalarse mediante el asistente.
 - Al menos 8 GB de espacio libre durante la instalación.
 
 ## Instalación y arranque
@@ -24,6 +24,18 @@ Set-ExecutionPolicy -Scope Process Bypass
 El primer arranque puede tardar entre 15 y 30 minutos según el equipo y la
 conexión, porque instala dependencias, descarga modelos locales, importa los
 datos y ejecuta la verificación técnica completa.
+
+El asistente comprueba Ollama durante el arranque. Si no esta instalado,
+pregunta antes de instalarlo mediante `winget` y antes de descargar los modelos
+locales que falten. No reinstala Ollama ni descarga de nuevo modelos existentes.
+Si se rechaza, el proyecto continua utilizando respuestas controladas.
+
+Modos disponibles:
+
+```powershell
+.\scripts\bootstrap.ps1 -OllamaMode Install
+.\scripts\bootstrap.ps1 -OllamaMode Skip
+```
 
 Cuando termine, abrir:
 
@@ -64,4 +76,3 @@ analítica se realiza mediante herramientas aprobadas y de solo lectura.
   conexión con una fábrica real.
 - El proyecto no ha sido validado en producción industrial.
 - Las correlaciones, hipótesis y recomendaciones no demuestran causalidad.
-

@@ -23,9 +23,20 @@ if ($listener) {
 Assert-Prerequisites
 Start-DockerAndWait
 Start-MongoAndWait
-Start-OllamaAndWait
+try {
+    Start-OllamaAndWait
+} catch {
+    Write-Warning "Ollama is unavailable; the application will use controlled fallbacks."
+}
 Assert-SourceHealthy
 Prepare-Demo
-Invoke-Native "Semantic catalog preparation" { Invoke-Mip --uri $script:DemoUri semantic prepare }
+if ((Test-OllamaApi) -and (Test-OllamaModel "nomic-embed-text")) {
+    Invoke-Native "Semantic catalog preparation" { Invoke-Mip --uri $script:DemoUri semantic prepare }
+} else {
+    Write-Warning "Preparing lexical semantic catalog without Ollama embeddings."
+    Invoke-Native "Lexical semantic catalog preparation" {
+        Invoke-Mip --uri $script:DemoUri semantic prepare --no-embeddings
+    }
+}
 Write-Host "`nOpening Industflow at http://127.0.0.1:$Port/" -ForegroundColor Green
 Invoke-Native "Application server" { Invoke-Mip --uri $script:DemoUri serve --host 127.0.0.1 --port $Port }

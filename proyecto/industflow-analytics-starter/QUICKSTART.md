@@ -36,6 +36,21 @@ Use the quicker verification during development:
 The first installation takes longer because it imports the historical sample,
 downloads local models and creates semantic embeddings.
 
+Ollama is optional but recommended for the complete conversational experience.
+The default `Ask` mode detects it and asks before installing Ollama with
+`winget` or downloading any missing models. Existing installations and models
+are never downloaded again.
+
+```powershell
+.\scripts\bootstrap.ps1 -OllamaMode Ask
+.\scripts\bootstrap.ps1 -OllamaMode Install
+.\scripts\bootstrap.ps1 -OllamaMode Skip
+```
+
+`Install` is suitable for unattended setup. `Skip` continues with the
+deterministic and lexical fallbacks. Neither mode changes Docker, Python or
+MongoDB installation.
+
 An existing complete virtual environment is reused so the bootstrap can safely
 run while the web application is already active. To reinstall dependencies,
 stop the web server first and run:

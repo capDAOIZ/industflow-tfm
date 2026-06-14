@@ -31,6 +31,13 @@ Every native command is checked for a non-zero exit code. The process stops at
 the first failed stage with a specific error instead of continuing with a
 partially prepared environment.
 
+Ollama is handled separately because the application has controlled fallbacks.
+The default `-OllamaMode Ask` requests confirmation before installing Ollama
+through `winget` and before downloading missing models. `-OllamaMode Install`
+performs those steps non-interactively, while `-OllamaMode Skip` leaves the
+machine unchanged and continues with reduced conversational capabilities.
+Models already present are never downloaded again.
+
 The virtual environment is reused after its required imports are validated.
 `-ForceDependencyInstall` performs an explicit reinstall and should only be
 used while the web server is stopped because Windows locks active executables.

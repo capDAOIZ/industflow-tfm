@@ -58,8 +58,8 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/common.ps1",
-                      "sha256":  "f628b31815205c401775cebbbc218fa760280770d7f2671a6edde58c5355157a",
-                      "bytes":  4570
+                      "sha256":  "d50d407c77563a1d8ac6b844410f7f4723d524df0f71faf35e369789bd84d272",
+                      "bytes":  4996
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/capture-final-evidence.ps1",
@@ -72,9 +72,9 @@
                       "bytes":  863
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/scripts/setup.ps1",
-                      "sha256":  "3f80a5d3157055f6f8d340761bfe331994af59e277e6fbfa3b54d27aab028775",
-                      "bytes":  2186
+                      "path":  "proyecto/industflow-analytics-starter/scripts/setup-ollama.ps1",
+                      "sha256":  "9bb27503be3ac8e29d9511d393e572b5cc8a110cb4dc9e25ae9cca344918cc82",
+                      "bytes":  3664
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/prepare-delivery.ps1",
@@ -103,8 +103,8 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/bootstrap.ps1",
-                      "sha256":  "b4ad2f653d88d9480126b81980b6a3ca7a6e4bd73a2378a9bc05c6274b1584d7",
-                      "bytes":  1282
+                      "sha256":  "12128a556bd35564e99f0d0ec6062fcace83dae04493f91ce0dacba1eda2fd42",
+                      "bytes":  1388
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/industflow_starter/observer.py",
@@ -215,6 +215,11 @@
                       "path":  "proyecto/industflow-analytics-starter/industflow_starter/health.py",
                       "sha256":  "690dea04375f76461fc7dabdb759e0d47f2f361a4a4a88c7a2f1af1ee78b092a",
                       "bytes":  4195
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/scripts/setup.ps1",
+                      "sha256":  "a14b5cfddf24ee951fd7d787bc383aeb12d6479e9a004503d66dff8919d51431",
+                      "bytes":  2395
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/tests/test_integration_reports.py",
@@ -353,13 +358,13 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/verify-delivery.ps1",
-                      "sha256":  "8ef7babe22b7dcd459d74b9c3eff4fb8bc48a01f0322cabf342b14edb80ee066",
-                      "bytes":  5828
+                      "sha256":  "6572af79cb1559a6baf492ba18d453565ecbea8164731fd63587aa5151023605",
+                      "bytes":  5898
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/start-demo.ps1",
-                      "sha256":  "24c77aac4df011ccfe3a6a0caac15d16ee97c496ac5ea728de2cc18847354a02",
-                      "bytes":  1272
+                      "sha256":  "19f0a321c5d0a64e98be9fd843a9ca709413b99e6fb6f03093d766c41f5fa099",
+                      "bytes":  1687
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/verify-fast.ps1",
@@ -373,8 +378,8 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/scripts/verify-full.ps1",
-                      "sha256":  "3bbdc108a1b11515810feece50d918d81c2e4e423ec6ef2aa5898a28f33bbcc8",
-                      "bytes":  650
+                      "sha256":  "24caec0aef05196e1cb4883fd8bc114f12e132eea03b0dcf54dd4fbcb814fa62",
+                      "bytes":  765
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/tests/test_chat_worker.py",
@@ -432,11 +437,6 @@
                       "bytes":  642
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/industflow_starter/action_plans.py",
-                      "sha256":  "87c4657809f33ac27d8418c5f363a831036180f8516990dbb73bad2623f121aa",
-                      "bytes":  18176
-                  },
-                  {
                       "path":  "proyecto/industflow-analytics-starter/ROADMAP.md",
                       "sha256":  "4ccd4659f1fa672345679040356200c63076d3979848efc20ce32fb14d4b6f97",
                       "bytes":  15879
@@ -463,8 +463,8 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/OPERATIONS.md",
-                      "sha256":  "53647b7b8d4f62c33bdb56cea990c226a02c417ee11da7c6bef56a7903330781",
-                      "bytes":  2844
+                      "sha256":  "8d8f2bfa582d7aee43ab37904999fd630f706bf228ccec03228638e4a639aae9",
+                      "bytes":  3280
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/Makefile",
@@ -478,13 +478,13 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/README.md",
-                      "sha256":  "3f73e804cf85fcf01de02672a0730cb2108ae137ec269161e53454268bf7902c",
-                      "bytes":  9100
+                      "sha256":  "6fefbcdb18f6c3408c49497de928f02e242b880bbafa94792e752ace14a40c2b",
+                      "bytes":  9239
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/QUICKSTART.md",
-                      "sha256":  "019fb60a6251aada979f3e6ac3247a8a89d9cf9cac95b8c73704c9f70e5b8010",
-                      "bytes":  2418
+                      "sha256":  "7a4d3b84c44a35ad783ff255fa37dbdb64420cd02d43f7212103dc8347f5ee78",
+                      "bytes":  2990
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/data/README.md",
@@ -578,8 +578,8 @@
                   },
                   {
                       "path":  "LEEME_PRIMERO.md",
-                      "sha256":  "e287a22509febe0671b8e8a9bad9cac5fc4278806662b33f135c9b580bdc66c4",
-                      "bytes":  2116
+                      "sha256":  "aa32df2c9663731905a5463f3124dd7a36825c7d266c539809c0c9307ea3094e",
+                      "bytes":  2598
                   },
                   {
                       "path":  "bundle/data/platform_lines.jsonl",
@@ -618,8 +618,8 @@
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/LEEME_PRIMERO.md",
-                      "sha256":  "e287a22509febe0671b8e8a9bad9cac5fc4278806662b33f135c9b580bdc66c4",
-                      "bytes":  2116
+                      "sha256":  "aa32df2c9663731905a5463f3124dd7a36825c7d266c539809c0c9307ea3094e",
+                      "bytes":  2598
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docker-compose.yml",
@@ -652,14 +652,9 @@
                       "bytes":  696
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/06_instalacion.tex",
-                      "sha256":  "f90150edfa27444eea24cedc418e1e3f25579de5600d8609728ff71b0cf5ff4e",
-                      "bytes":  3444
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/05_implementacion.tex",
-                      "sha256":  "03a0c1d218d0c7b6adff25d6df0ccaa6171cb2762042b30d987888484a2cd6cb",
-                      "bytes":  4167
+                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_3_ANALYTICS_ENGINE.md",
+                      "sha256":  "4beda23750c390b3e1c91cd90a431947c81ffb4f506175b63cb1644e21e245c0",
+                      "bytes":  3462
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/07_guia_usuario.tex",
@@ -667,9 +662,9 @@
                       "bytes":  2572
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/09_limitaciones.tex",
-                      "sha256":  "0c472d5e4cb1b5cf23fcee088926c75e785c7c43ae6a586ff885ed5f7c76eb13",
-                      "bytes":  1805
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/06_instalacion.tex",
+                      "sha256":  "f90150edfa27444eea24cedc418e1e3f25579de5600d8609728ff71b0cf5ff4e",
+                      "bytes":  3444
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/08_evaluacion.tex",
@@ -677,14 +672,14 @@
                       "bytes":  2555
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/01_resumen.tex",
-                      "sha256":  "dea2fab987abc80202e763f1d17126cf05588c0a4b8d5374945f6048d313d573",
-                      "bytes":  1730
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/10_conclusiones.tex",
+                      "sha256":  "44ec8fd468e443aa9127eae18def28dc6f364e8d1f422873a67e398f2e7a6dfc",
+                      "bytes":  1866
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/00_portada.tex",
-                      "sha256":  "d83dd68390dd4023bf39a9cfbc4e72152e62a06c589bb45405b3d7f0a5b4c8d0",
-                      "bytes":  851
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/09_limitaciones.tex",
+                      "sha256":  "0c472d5e4cb1b5cf23fcee088926c75e785c7c43ae6a586ff885ed5f7c76eb13",
+                      "bytes":  1805
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/02_introduccion.tex",
@@ -692,9 +687,9 @@
                       "bytes":  2580
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/04_arquitectura.tex",
-                      "sha256":  "38818bbb6dbca265e3d933e2cb90ae4487d17873e15f254075d5dcf756a20aba",
-                      "bytes":  3371
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/01_resumen.tex",
+                      "sha256":  "dea2fab987abc80202e763f1d17126cf05588c0a4b8d5374945f6048d313d573",
+                      "bytes":  1730
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/03_requisitos.tex",
@@ -702,39 +697,14 @@
                       "bytes":  2915
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/10_conclusiones.tex",
-                      "sha256":  "44ec8fd468e443aa9127eae18def28dc6f364e8d1f422873a67e398f2e7a6dfc",
-                      "bytes":  1866
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/05_implementacion.tex",
+                      "sha256":  "03a0c1d218d0c7b6adff25d6df0ccaa6171cb2762042b30d987888484a2cd6cb",
+                      "bytes":  4167
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/examples/04_shift_comparison.py",
-                      "sha256":  "35c21a9b4b9a61e383e48b5777e22d28027dff23f139a35fec905ca03259ee07",
-                      "bytes":  1019
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/examples/03_loss_by_defect.py",
-                      "sha256":  "99f2ec36755bce4fe857508aaf514cf7b3e7b1e07145e003087db2d36ce2a968",
-                      "bytes":  728
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/examples/05_first_pass_yield.py",
-                      "sha256":  "60d22d15565ee8a3a25b302f2016e83508bbb3655be83afa8e8efb041dbed1e1",
-                      "bytes":  794
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/examples/07_downtime_by_reason.py",
-                      "sha256":  "d0597dcf3fa877384b451d86027377891ff04845271a67a82d951411c1431bd5",
-                      "bytes":  615
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/examples/06_step_cycle_time.py",
-                      "sha256":  "8d08fa5241633141319120c181c382e8a2f424146f7bf4232b39dfa46d9148eb",
-                      "bytes":  818
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/B_api_cli.tex",
-                      "sha256":  "262c945534c30d1d33673793ee59baa7dbb2095250b7700e8722147a655139be",
-                      "bytes":  1338
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/04_arquitectura.tex",
+                      "sha256":  "38818bbb6dbca265e3d933e2cb90ae4487d17873e15f254075d5dcf756a20aba",
+                      "bytes":  3371
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/A_estructura.tex",
@@ -742,14 +712,39 @@
                       "bytes":  1471
                   },
                   {
+                      "path":  "proyecto/industflow-analytics-starter/examples/05_first_pass_yield.py",
+                      "sha256":  "60d22d15565ee8a3a25b302f2016e83508bbb3655be83afa8e8efb041dbed1e1",
+                      "bytes":  794
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/examples/04_shift_comparison.py",
+                      "sha256":  "35c21a9b4b9a61e383e48b5777e22d28027dff23f139a35fec905ca03259ee07",
+                      "bytes":  1019
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/examples/06_step_cycle_time.py",
+                      "sha256":  "8d08fa5241633141319120c181c382e8a2f424146f7bf4232b39dfa46d9148eb",
+                      "bytes":  818
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/industflow_starter/action_plans.py",
+                      "sha256":  "87c4657809f33ac27d8418c5f363a831036180f8516990dbb73bad2623f121aa",
+                      "bytes":  18176
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/examples/07_downtime_by_reason.py",
+                      "sha256":  "d0597dcf3fa877384b451d86027377891ff04845271a67a82d951411c1431bd5",
+                      "bytes":  615
+                  },
+                  {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/C_trazabilidad.tex",
                       "sha256":  "03444ee90f24fa7d628cba0d53ef2c12ad10e661a3519edf998d1573249a21c2",
                       "bytes":  1065
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/examples/02_daily_scrap_rate.py",
-                      "sha256":  "a797cb79860495eee80f5574dd4c5208a0b33c1003ce99ebb7f8e5f10715bd4c",
-                      "bytes":  826
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/B_api_cli.tex",
+                      "sha256":  "262c945534c30d1d33673793ee59baa7dbb2095250b7700e8722147a655139be",
+                      "bytes":  1338
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/examples/01_outcomes.py",
@@ -757,19 +752,19 @@
                       "bytes":  1150
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_priority.png",
-                      "sha256":  "2b1f087c0a873253c995854bf583df3a07d9711fe5bc883e818a7a92716a2994",
-                      "bytes":  81103
+                      "path":  "proyecto/industflow-analytics-starter/examples/03_loss_by_defect.py",
+                      "sha256":  "99f2ec36755bce4fe857508aaf514cf7b3e7b1e07145e003087db2d36ce2a968",
+                      "bytes":  728
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_9_INCREMENTAL_OPERATION.md",
-                      "sha256":  "320563d4b6311dff0856de714fa50261346fb45f9e0d7339f0fc3c677a32b909",
-                      "bytes":  2109
+                      "path":  "proyecto/industflow-analytics-starter/examples/02_daily_scrap_rate.py",
+                      "sha256":  "a797cb79860495eee80f5574dd4c5208a0b33c1003ce99ebb7f8e5f10715bd4c",
+                      "bytes":  826
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_8_EVALUATION.md",
-                      "sha256":  "6e2b945a965260ce6b6f711404dd32ffab953fcdefaf7110817d219ff4f05ff6",
-                      "bytes":  1861
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/sections/00_portada.tex",
+                      "sha256":  "d83dd68390dd4023bf39a9cfbc4e72152e62a06c589bb45405b3d7f0a5b4c8d0",
+                      "bytes":  851
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/USABILITY_STUDY.md",
@@ -777,9 +772,9 @@
                       "bytes":  1377
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/bibliography.bib",
-                      "sha256":  "4480cd110c46755e8b4c8fc23a0b137798998541b23e9e8b0f858170a4a6929c",
-                      "bytes":  898
+                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_9_INCREMENTAL_OPERATION.md",
+                      "sha256":  "320563d4b6311dff0856de714fa50261346fb45f9e0d7339f0fc3c677a32b909",
+                      "bytes":  2109
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/WORKFORCE_CONTEXT.md",
@@ -787,14 +782,14 @@
                       "bytes":  1417
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_4_OBSERVER.md",
-                      "sha256":  "d2a9bc2faf75d354e34cff4f4e6fe8d799684e01f77778273522daa3b340e834",
-                      "bytes":  4777
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/main.pdf",
+                      "sha256":  "b96a4f847c7f47f6001c4d3820c274708affa2ce4add2280fe2b9d42b80b3c4e",
+                      "bytes":  627620
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_3_ANALYTICS_ENGINE.md",
-                      "sha256":  "4beda23750c390b3e1c91cd90a431947c81ffb4f506175b63cb1644e21e245c0",
-                      "bytes":  3462
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/bibliography.bib",
+                      "sha256":  "4480cd110c46755e8b4c8fc23a0b137798998541b23e9e8b0f858170a4a6929c",
+                      "bytes":  898
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/STEP_5_INVESTIGATOR.md",
@@ -802,9 +797,9 @@
                       "bytes":  1818
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_7_API_UI.md",
-                      "sha256":  "dc79f6532fe85a3c216fd636589cc2ab56b553fc71e86375a49fcde33b26b18e",
-                      "bytes":  1700
+                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_4_OBSERVER.md",
+                      "sha256":  "d2a9bc2faf75d354e34cff4f4e6fe8d799684e01f77778273522daa3b340e834",
+                      "bytes":  4777
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/STEP_6_REPORTS.md",
@@ -812,39 +807,14 @@
                       "bytes":  1768
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/main.pdf",
-                      "sha256":  "b96a4f847c7f47f6001c4d3820c274708affa2ce4add2280fe2b9d42b80b3c4e",
-                      "bytes":  627620
+                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_8_EVALUATION.md",
+                      "sha256":  "6e2b945a965260ce6b6f711404dd32ffab953fcdefaf7110817d219ff4f05ff6",
+                      "bytes":  1861
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/mapa_funcional.tex",
-                      "sha256":  "d0c41d5186920614ee71597705f51916c8302db6a19fa594ef9c8a37c03feaaa",
-                      "bytes":  958
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/frontera_escritura.tex",
-                      "sha256":  "a62904cf96d554bf231ebcf7cfafe8e5ca71a3b64f427d295388e028ba539b4e",
-                      "bytes":  1242
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/simulacion_incremental.tex",
-                      "sha256":  "6837290d7e47848c4e9eeec53781297078fcbb2e3dcd323d866f6455f0ce6c2f",
-                      "bytes":  1109
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_memory.png",
-                      "sha256":  "56c133aad2a9436be07cafc49e62c894bd3f9a72f9bee432b927f52166ecb900",
-                      "bytes":  45431
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_ask.png",
-                      "sha256":  "8196a40170693bd1282d29c01a1a6be76ce759c417ad369c8483dd1e9928710f",
-                      "bytes":  61572
-                  },
-                  {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/README.md",
-                      "sha256":  "2ba45aa8ffa39ff632e2374c286101f3cf04708a3ed648849e6cfad53d76a38d",
-                      "bytes":  1075
+                      "path":  "proyecto/industflow-analytics-starter/docs/STEP_7_API_UI.md",
+                      "sha256":  "dc79f6532fe85a3c216fd636589cc2ab56b553fc71e86375a49fcde33b26b18e",
+                      "bytes":  1700
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/main.tex",
@@ -852,21 +822,56 @@
                       "bytes":  3535
                   },
                   {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/simulacion_incremental.tex",
+                      "sha256":  "6837290d7e47848c4e9eeec53781297078fcbb2e3dcd323d866f6455f0ce6c2f",
+                      "bytes":  1109
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/mapa_funcional.tex",
+                      "sha256":  "d0c41d5186920614ee71597705f51916c8302db6a19fa594ef9c8a37c03feaaa",
+                      "bytes":  958
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_ask.png",
+                      "sha256":  "8196a40170693bd1282d29c01a1a6be76ce759c417ad369c8483dd1e9928710f",
+                      "bytes":  61572
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_priority.png",
+                      "sha256":  "2b1f087c0a873253c995854bf583df3a07d9711fe5bc883e818a7a92716a2994",
+                      "bytes":  81103
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/figures/interfaz_memory.png",
+                      "sha256":  "56c133aad2a9436be07cafc49e62c894bd3f9a72f9bee432b927f52166ecb900",
+                      "bytes":  45431
+                  },
+                  {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/arquitectura_general.tex",
                       "sha256":  "42858088033c28fc119bd68662a9714b50d27a8c63399471ee022bb073ad742c",
                       "bytes":  2015
                   },
                   {
-                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/flujo_conversacional.tex",
-                      "sha256":  "b2f419766886309d6c5bedbdd70e538234ae8d63baf572c657c100503100daf8",
-                      "bytes":  1746
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/README.md",
+                      "sha256":  "2ba45aa8ffa39ff632e2374c286101f3cf04708a3ed648849e6cfad53d76a38d",
+                      "bytes":  1075
                   },
                   {
                       "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/ciclo_operativo.tex",
                       "sha256":  "300b255ea69e31aa4e0b7a4be098dbfda16e27d057f5c2c8bad06ab2da49cd72",
                       "bytes":  1110
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/frontera_escritura.tex",
+                      "sha256":  "a62904cf96d554bf231ebcf7cfafe8e5ca71a3b64f427d295388e028ba539b4e",
+                      "bytes":  1242
+                  },
+                  {
+                      "path":  "proyecto/industflow-analytics-starter/docs/tfm/diagrams/flujo_conversacional.tex",
+                      "sha256":  "b2f419766886309d6c5bedbdd70e538234ae8d63baf572c657c100503100daf8",
+                      "bytes":  1746
                   }
               ],
     "contractVersion":  "tfm_delivery_manifest_v1",
-    "createdAt":  "2026-06-14T14:50:33.2523339Z"
+    "createdAt":  "2026-06-14T15:37:08.3094977Z"
 }

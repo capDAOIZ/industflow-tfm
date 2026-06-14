@@ -5,6 +5,8 @@ param(
     [string]$Verification = "full",
     [bool]$StartServer = $true,
     [int]$Port = 8010,
+    [ValidateSet("Ask", "Install", "Skip")]
+    [string]$OllamaMode = "Ask",
     [switch]$SkipModelPull,
     [switch]$ForceDependencyInstall
 )
@@ -18,6 +20,7 @@ Write-Host "Protected source: mip | Writable demo: mip_demo"
 $setup = @{
     ImportSource = $ImportSource
     DataPath = $DataPath
+    OllamaMode = $OllamaMode
     SkipModelPull = $SkipModelPull
     ForceDependencyInstall = $ForceDependencyInstall
 }

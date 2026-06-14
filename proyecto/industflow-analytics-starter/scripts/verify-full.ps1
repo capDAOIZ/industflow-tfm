@@ -4,7 +4,11 @@ Set-Location $root
 Assert-Prerequisites
 Start-DockerAndWait
 Start-MongoAndWait
-Start-OllamaAndWait
+try {
+    Start-OllamaAndWait
+} catch {
+    Write-Warning "Ollama is unavailable; full verification will test controlled fallbacks."
+}
 Assert-SourceHealthy
 Prepare-Demo
 Write-Step "Running complete test suite"

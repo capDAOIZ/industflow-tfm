@@ -15,6 +15,7 @@ $required = @(
     "proyecto\industflow-analytics-starter\README.md",
     "proyecto\industflow-analytics-starter\QUICKSTART.md",
     "proyecto\industflow-analytics-starter\scripts\bootstrap.ps1",
+    "proyecto\industflow-analytics-starter\scripts\setup-ollama.ps1",
     "bundle\data\platform_products.jsonl",
     "bundle\data\platform_products_steps.jsonl",
     "evidencias\verificacion_completa.txt",

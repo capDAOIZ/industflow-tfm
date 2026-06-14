@@ -2,6 +2,8 @@ param(
     [switch]$ImportSource,
     [string]$DataPath = ".\data",
     [string]$Python = "python",
+    [ValidateSet("Ask", "Install", "Skip")]
+    [string]$OllamaMode = "Ask",
     [switch]$SkipModelPull,
     [switch]$ForceDependencyInstall
 )
@@ -36,14 +38,7 @@ if ($environmentReady) {
 }
 Invoke-Native "Python dependency consistency check" { & .\.venv\Scripts\python.exe -m pip check }
 Start-MongoAndWait
-Start-OllamaAndWait
-
-if (-not $SkipModelPull) {
-    Write-Step "Ensuring local Ollama models"
-    foreach ($model in @("qwen2.5:3b", "qwen2.5:1.5b", "nomic-embed-text")) {
-        Invoke-Native "Ollama model pull ($model)" { ollama pull $model }
-    }
-}
+& "$PSScriptRoot\setup-ollama.ps1" -Mode $OllamaMode -SkipModelPull:$SkipModelPull
 
 if ($ImportSource) {
     if (-not (Test-Path $DataPath)) {
@@ -58,5 +53,12 @@ if ($ImportSource) {
 Assert-SourceHealthy
 Prepare-Demo
 Write-Step "Preparing semantic catalog"
-Invoke-Native "Semantic catalog preparation" { Invoke-Mip --uri $script:DemoUri semantic prepare }
+if ((Test-OllamaApi) -and (Test-OllamaModel "nomic-embed-text")) {
+    Invoke-Native "Semantic catalog preparation" { Invoke-Mip --uri $script:DemoUri semantic prepare }
+} else {
+    Write-Warning "Preparing lexical semantic catalog without Ollama embeddings."
+    Invoke-Native "Lexical semantic catalog preparation" {
+        Invoke-Mip --uri $script:DemoUri semantic prepare --no-embeddings
+    }
+}
 Write-Host "`nSetup complete. Writable demo database: mip_demo" -ForegroundColor Green
