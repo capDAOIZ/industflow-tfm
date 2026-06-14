@@ -1,0 +1,17 @@
+\begin{tikzpicture}[node distance=11mm and 16mm]
+  \node[tfmai,minimum width=4cm,minimum height=1.25cm] (core) {Industflow\\Production Intelligence};
+  \node[tfmbox,above left=of core] (ask) {\textbf{Ask}\\preguntas, filtros\\y seguimientos};
+  \node[tfmbox,above right=of core] (priority) {\textbf{Priority}\\incidentes y\\evidencia};
+  \node[tfmbox,below left=of core] (memory) {\textbf{Auditable Memory}\\informes, investigaciones\\y planes};
+  \node[tfmbox,below right=of core] (workforce) {\textbf{Workforce Context}\\apoyo sintético\\y privacidad};
+
+  \draw[tfmarrow] (ask)--(core);
+  \draw[tfmarrow] (priority)--(core);
+  \draw[tfmarrow] (memory)--(core);
+  \draw[tfmarrow] (workforce)--(core);
+
+  \node[tfmlabel,above=3mm of ask]{USUARIO NO TÉCNICO};
+  \node[tfmlabel,above=3mm of priority]{ATENCIÓN OPERATIVA};
+  \node[tfmlabel,below=3mm of memory]{TRAZABILIDAD};
+  \node[tfmlabel,below=3mm of workforce]{CONTEXTO RESPONSABLE};
+\end{tikzpicture}

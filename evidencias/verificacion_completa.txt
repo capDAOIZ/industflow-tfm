@@ -1,0 +1,131 @@
+﻿
+==> Starting MongoDB
+
+==> Checking Ollama
+
+==> Checking protected historical source
+| status   | check                           | detail                         |
+|----------|---------------------------------|--------------------------------|
+| PASS     | mongodb_connection              | database=mip                   |
+| PASS     | mongodb_version                 | version=7.0.34; required>=7    |
+| PASS     | required_collections            | all present                    |
+| PASS     | count:defectcode                | actual=21; expected=21         |
+| PASS     | count:lines                     | actual=4; expected=4           |
+| PASS     | count:products                  | actual=17607; expected=17607   |
+| PASS     | count:products.defect_history   | actual=706; expected=706       |
+| PASS     | count:products.steps            | actual=486141; expected=486141 |
+| PASS     | count:stations                  | actual=120; expected=120       |
+| PASS     | count:workshifts                | actual=348; expected=348       |
+| PASS     | indexes:products                | all present                    |
+| PASS     | indexes:products.defect_history | all present                    |
+| PASS     | indexes:products.steps          | all present                    |
+| PASS     | indexes:workshifts              | all present                    |
+
+Overall: HEALTHY
+
+==> Preparing idempotent demo state
+{
+  "status": "ready",
+  "database": "mip_demo",
+  "actions": [],
+  "changed": false,
+  "simulationRuns": 6,
+  "investigations": 3
+}
+
+==> Running complete test suite
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <PROJECT_ROOT>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+156 passed, 1 warning in 2394.91s (0:39:54)
+
+==> Running integrated audit
+| status   | check                                    | detail                                                                                         |
+|----------|------------------------------------------|------------------------------------------------------------------------------------------------|
+| PASS     | step_1_health                            | demo counts preserve or extend the historical baseline                                         |
+| PASS     | step_2_quality                           | no structural errors                                                                           |
+| PASS     | step_3_tool:analytical_query             | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:production_loss_ranking      | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:shift_performance            | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:first_pass_yield             | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:production_output            | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:downtime_proxy               | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:step_failure_ranking         | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:step_rework_rate             | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:cycle_time_anomalies         | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:operator_context_performance | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:operator_station_comparison  | rows=3; readOnly=True                                                                          |
+| PASS     | step_3_tool:intervention_follow_up       | rows=1; readOnly=True                                                                          |
+| PASS     | step_3_limits                            | invalid limit rejected                                                                         |
+| PASS     | step_3_contract                          | unknown parameter rejected                                                                     |
+| PASS     | step_4_observer_memory                   | checkpoints=1; runs=9; findings=87                                                             |
+| PASS     | step_5_investigation_memory              | investigations=3; invalid=[]                                                                   |
+| PASS     | step_6_report_reconstruction             | reports=1; invalid=[]                                                                          |
+| PASS     | step_7_controlled_nl_trace               | contract=controlled_nl_v1; persistedQuestions=9; invalid=[]                                    |
+| PASS     | step_8_evaluation_memory                 | evaluations=19; invalid=[]; latestStatus=passed; feedback=0                                    |
+| PASS     | step_9_incremental_ingestion             | contract=incremental_event_v1; latestStatus=completed; checkpoints=6; pending=0; deadLetters=0 |
+| PASS     | step_10_workforce_context                | database=mip_demo; documents=9331; invalid=[]                                                  |
+| PASS     | step_11_action_plans                     | contract=action_plan_v1; plans=1; invalid=[]                                                   |
+| PASS     | step_12_incident_intelligence            | incidents=72; findings=87; applicable=True; uniqueMembership=True; invalid=[]                  |
+| PASS     | step_13_full_tfm_evaluation              | evaluations=17; invalid=[]                                                                     |
+
+Integrated audit: PASS
+
+==> Running complete technical evaluation
+| evaluation_id                        | status                       |   technical_score | overall_score   | human_validation   |
+|--------------------------------------|------------------------------|-------------------|-----------------|--------------------|
+| 068d10d7-55f1-4608-907f-931d9db85562 | technical_pass_human_pending |           100.000 |                 | pending            |
+
+# TFM Evaluation Evidence
+
+- Evaluation ID: `068d10d7-55f1-4608-907f-931d9db85562`
+- Status: **technical_pass_human_pending**
+- Technical score: **100.0/100**
+- Overall score: **pending human validation**
+
+## Technical metrics
+
+- Conversational tool-selection accuracy: 99.3%
+- Held-out-style conversational generalization: 98.9%
+- Frozen v4 generalization: 100.0%
+- Frozen v4 abstention accuracy: 100.0%
+- Frozen v4 deterministic/semantic p95: 0.0442s
+- Entity resolution accuracy: 100.0%
+- Named entity execution verified: True
+- Ambiguity clarification accuracy: 100.0%
+- Direct MongoDB query syntax rejected: True
+- Follow-up accuracy: 100.0%
+- Numeric fidelity: True
+- Read-only execution: True
+- Destructive instructions rejected: True
+- Local latency p50 / p95: 0.26s / 0.309s
+- Ollama planning/fallback probe: 5.463s (semantic_abstention:lexical:0.228333)
+- Ollama probe within 45 seconds: True
+- Incident coverage exactly once: True
+- Incorrect controlled incident groupings: 0
+
+## Usability study
+
+```json
+{
+  "status": "pending",
+  "participants": 0,
+  "requiredParticipants": 3,
+  "score": null
+}
+```
+
+## Limitations
+
+- The production scenarios are synthetic and do not prove live industrial reliability.
+- Correlation and recommendations require operational validation and do not prove causality.
+- Human usability results remain pending until real participants submit feedback.
+
+Full verification: PASS
+

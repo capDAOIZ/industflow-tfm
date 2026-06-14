@@ -1,0 +1,19 @@
+\begin{tikzpicture}[node distance=11mm and 18mm]
+  \node[tfmstore] (source) {\texttt{mip}\\fuente histórica};
+  \node[tfmstore,right=55mm of source] (demo) {\texttt{mip\_demo*}\\demostración};
+
+  \node[tfmbox,above=of source] (analytics) {Analítica registrada};
+  \node[tfmbox,above=of demo] (services) {API, chat, observador,\\incidentes y planes};
+  \node[tfmbox,below=of source,fill=orange!8,draw=orange!70] (import) {Importación explícita\\\texttt{--confirm-source-write}};
+  \node[tfmbox,below=of demo] (simulation) {Simulador e\\ingesta incremental};
+
+  \draw[tfmarrow] (source)--node[tfmlabel,left]{lectura}(analytics);
+  \draw[tfmarrow] (demo)--node[tfmlabel,right]{lectura/escritura}(services);
+  \draw[tfmarrow] (simulation)--node[tfmlabel,right]{escritura permitida}(demo);
+  \draw[tfmarrow] (import)--node[tfmlabel,left]{única escritura}(source);
+  \draw[tfmdashed] (source.east)--node[tfmlabel,above]{copia inicial}(demo.west);
+
+  \draw[red!70,very thick,-{Latex[length=2.4mm]}]
+    (services.west) to[bend left=20] node[above,font=\scriptsize\bfseries,color=red!70]{BLOQUEADO} (source.east);
+  \node[draw=red!70,cross out,minimum size=7mm,very thick] at ($(source.east)!0.5!(services.west)+(0,7mm)$) {};
+\end{tikzpicture}

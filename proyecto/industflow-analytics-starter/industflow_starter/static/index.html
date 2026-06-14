@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industflow Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+  <header class="app-header">
+    <button class="brand" type="button" data-view-target="ask" aria-label="Open Ask">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>Industflow</strong><small data-i18n="brandSubtitle">Production intelligence</small></span>
+    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-view-target="ask" aria-current="page"><span data-i18n="navAsk">Ask</span></button>
+      <button class="nav-item" type="button" data-view-target="priority"><span data-i18n="navPriority">Priority</span> <span id="finding-count" class="nav-count">-</span></button>
+      <button class="nav-item" type="button" data-view-target="memory"><span data-i18n="navMemory">Auditable Memory</span> <span id="report-count" class="nav-count">-</span></button>
+      <button class="nav-item" type="button" data-view-target="workforce"><span data-i18n="navWorkforce">Workforce Context</span> <span id="workforce-count" class="nav-count">-</span></button>
+    </nav>
+    <div class="header-tools">
+      <div id="language-switcher" class="language-switcher">
+        <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span id="language-code" class="language-code">EN</span>
+          <span id="language-label">English</span>
+          <span class="language-chevron" aria-hidden="true"></span>
+        </button>
+        <div id="language-menu" class="language-menu hidden" role="menu" aria-label="Language">
+          <button type="button" role="menuitemradio" aria-checked="true" data-language="en"><span>EN</span><strong>English</strong><i>✓</i></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-language="es"><span>ES</span><strong>Español</strong><i>✓</i></button>
+        </div>
+        <input id="language" type="hidden" value="en">
+      </div>
+      <span id="system-status" class="status">Connecting...</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <section id="view-ask" class="app-view ask-view active" data-view="ask">
+      <div class="chat-shell">
+        <div class="ask-settings">
+          <button id="filter-trigger" class="ask-settings-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ask-filter-panel" aria-label="Open Ask filters">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            <i id="filter-active-dot" class="hidden" aria-hidden="true"></i>
+          </button>
+          <div id="ask-filter-panel" class="ask-filter-panel hidden" role="dialog" aria-labelledby="ask-filter-title">
+            <div class="ask-filter-header">
+              <div><span class="eyebrow" data-i18n="filtersEyebrow">VISIBLE FILTERS</span><h2 id="ask-filter-title" data-i18n="filtersTitle">Analysis scope</h2></div>
+              <button id="clear-filters" class="secondary" type="button" data-i18n="clearFilters">Clear filters</button>
+            </div>
+            <p data-i18n="filtersBody">These filters are applied to your next questions in Ask.</p>
+            <div class="filter-grid">
+              <label><span data-i18n="startDate">Start date</span><input id="start-filter" type="date"></label>
+              <label><span data-i18n="endDate">End date</span><input id="end-filter" type="date"></label>
+              <label><span data-i18n="shift">Shift</span><input id="shift-filter" type="number" min="1" max="3" placeholder="Any" data-i18n-placeholder="any"></label>
+              <label><span data-i18n="lineId">Line ID</span><input id="line-filter" placeholder="Any" data-i18n-placeholder="any"></label>
+              <label><span data-i18n="stationId">Station ID</span><input id="station-filter" placeholder="Any" data-i18n-placeholder="any"></label>
+            </div>
+          </div>
+        </div>
+        <div id="ask-intro" class="ask-intro">
+          <span class="eyebrow" data-i18n="askEyebrow">SAFE CONVERSATIONAL ANALYTICS</span>
+          <h1 id="hero-title">Ask your production data</h1>
+          <p id="hero-copy">Answers use approved read-only tools. Technical evidence remains available without obscuring the conclusion.</p>
+        </div>
+        <section id="conversation" class="conversation"></section>
+        <div class="composer-zone">
+          <div id="suggestions" class="suggestions"></div>
+          <div id="progress" class="progress hidden"></div>
+          <form id="question-form" class="composer">
+            <span class="composer-icon" aria-hidden="true">✦</span>
+            <textarea id="question" rows="1" placeholder="Where are we losing the most production?" aria-label="Ask your production data" required></textarea>
+            <button type="submit" aria-label="Analyze question">↑</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-priority" class="app-view content-view" data-view="priority">
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="priorityEyebrow">PRIORITY</span><h1 data-i18n="priorityTitle">Operational incidents</h1><p data-i18n="priorityBody">Review correlated operational situations and their original evidence.</p></div>
+        <div class="heading-context"><span class="context-dot critical-dot"></span><span data-i18n="prioritySort">Sorted by operational priority</span></div>
+      </div>
+      <div class="priority-toolbar">
+        <div class="segmented-control" role="tablist">
+          <button id="show-incidents" class="active" type="button" role="tab" aria-selected="true" data-i18n="incidents">Incidents</button>
+          <button id="show-findings" type="button" role="tab" aria-selected="false" data-i18n="individualEvidence">Individual evidence</button>
+        </div>
+        <label class="compact-filter"><span data-i18n="statusLabel">Status</span><select id="incident-status"><option value="">All</option><option value="new">New</option><option value="investigating">Investigating</option><option value="acting">Acting</option><option value="monitoring">Monitoring</option><option value="resolved">Resolved</option></select></label>
+        <label class="compact-filter"><span data-i18n="severityLabel">Severity</span><select id="incident-severity"><option value="">All</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      </div>
+      <div id="incidents" class="card-grid incident-grid"></div>
+      <div id="findings" class="card-grid hidden"></div>
+    </section>
+
+    <section id="view-memory" class="app-view content-view" data-view="memory">
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="memoryEyebrow">AUDITABLE MEMORY</span><h1 data-i18n="memoryTitle">Reports and evidence</h1><p data-i18n="memoryBody">Trace findings, investigations and verified operational reports.</p></div>
+        <div class="heading-context"><span class="context-dot verified-dot"></span><span data-i18n="memoryIntegrity">Integrity verification enabled</span></div>
+      </div>
+      <div id="reports" class="card-grid report-grid"></div>
+      <section class="memory-action-plans">
+        <div class="section-heading"><h2 data-i18n="actionPlans">Action plans</h2><span data-i18n="actionPlansBody">Confirmed and auditable operational follow-up</span></div>
+        <div id="action-plans" class="card-grid report-grid"></div>
+      </section>
+    </section>
+
+    <section id="view-workforce" class="app-view content-view workforce-view" data-view="workforce">
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="workforceEyebrow">HUMAN CONTEXT INTELLIGENCE</span><h1 data-i18n="workforceTitle">Workforce Context</h1><p data-i18n="workforceBody">Review synthetic, pseudonymous support signals and intervention follow-up.</p></div>
+        <div class="heading-context"><span class="context-dot verified-dot"></span><span data-i18n="workforceSynthetic">Synthetic demo data only</span></div>
+      </div>
+      <div class="notice workforce-warning"><strong data-i18n="contextNotJudgement">Context, not judgement</strong><p data-i18n="workforceWarning">These signals identify contexts worth investigating. They do not measure individual capability or prove causality.</p></div>
+      <div id="workforce-summary" class="metrics workforce-metrics"></div>
+      <div class="workforce-columns">
+        <section class="workforce-signal-section"><div class="section-heading"><h2 data-i18n="contextSignals">Context signals</h2><span data-i18n="sufficientOnly">Sufficient evidence only</span></div><div id="workforce-signals" class="card-grid workforce-signal-grid"></div></section>
+        <section class="workforce-intervention-section"><div class="section-heading"><h2 data-i18n="interventionFollowup">Intervention follow-up</h2><span data-i18n="beforeAfter">Comparable before and after</span></div><div id="workforce-interventions" class="card-grid workforce-intervention-grid"></div></section>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="detail-backdrop" class="detail-backdrop hidden"></div>
+  <aside id="detail-panel" class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="detail-header">
+      <div><p id="detail-kicker" class="eyebrow"></p><h2 id="detail-title">Details</h2></div>
+      <button id="detail-close" class="icon-button" aria-label="Close details">×</button>
+    </div>
+    <div id="detail-breadcrumbs" class="breadcrumbs"></div>
+    <div id="detail-content"></div>
+  </aside>
+  <script src="/app.js"></script>
+</body>
+</html>

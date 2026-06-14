@@ -1,0 +1,75 @@
+﻿{
+  "ok": true,
+  "checks": [
+    {
+      "name": "mongodb_connection",
+      "ok": true,
+      "detail": "database=mip"
+    },
+    {
+      "name": "mongodb_version",
+      "ok": true,
+      "detail": "version=7.0.34; required>=7"
+    },
+    {
+      "name": "required_collections",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "count:defectcode",
+      "ok": true,
+      "detail": "actual=21; expected=21"
+    },
+    {
+      "name": "count:lines",
+      "ok": true,
+      "detail": "actual=4; expected=4"
+    },
+    {
+      "name": "count:products",
+      "ok": true,
+      "detail": "actual=17607; expected=17607"
+    },
+    {
+      "name": "count:products.defect_history",
+      "ok": true,
+      "detail": "actual=706; expected=706"
+    },
+    {
+      "name": "count:products.steps",
+      "ok": true,
+      "detail": "actual=486141; expected=486141"
+    },
+    {
+      "name": "count:stations",
+      "ok": true,
+      "detail": "actual=120; expected=120"
+    },
+    {
+      "name": "count:workshifts",
+      "ok": true,
+      "detail": "actual=348; expected=348"
+    },
+    {
+      "name": "indexes:products",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "indexes:products.defect_history",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "indexes:products.steps",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "indexes:workshifts",
+      "ok": true,
+      "detail": "all present"
+    }
+  ]
+}

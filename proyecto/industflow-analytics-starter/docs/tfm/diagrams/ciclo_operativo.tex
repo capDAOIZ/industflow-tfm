@@ -1,0 +1,20 @@
+\begin{tikzpicture}[node distance=10mm and 9mm]
+  \node[tfmstore] (data) {Datos\\observados};
+  \node[tfmbox,right=of data] (metrics) {Métricas\\verificadas};
+  \node[tfmbox,right=of metrics] (findings) {Hallazgos\\priorizados};
+  \node[tfmbox,right=of findings] (incidents) {Incidentes\\correlacionados};
+  \node[tfmbox,below=15mm of incidents] (investigation) {Investigación\\hechos e hipótesis};
+  \node[tfmbox,left=of investigation] (plan) {Plan operativo\\confirmado};
+  \node[tfmbox,left=of plan] (validation) {Nueva validación\\read-only};
+  \node[tfmdecision,left=of validation] (result) {¿Resultado\\suficiente?};
+
+  \draw[tfmarrow] (data)--(metrics);
+  \draw[tfmarrow] (metrics)--(findings);
+  \draw[tfmarrow] (findings)--(incidents);
+  \draw[tfmarrow] (incidents)--(investigation);
+  \draw[tfmarrow] (investigation)--(plan);
+  \draw[tfmarrow] (plan)--(validation);
+  \draw[tfmarrow] (validation)--(result);
+  \draw[tfmdashed] (result.north) -- ++(0,8mm) -| (data.south);
+  \draw[tfmdashed] (result.south) -- ++(0,-8mm) -| node[tfmlabel,near start,below]{revisar}(plan.south);
+\end{tikzpicture}

@@ -1,0 +1,103 @@
+\chapter{Instalación y ejecución}
+
+\section{Requisitos previos}
+
+\begin{itemize}[leftmargin=*]
+  \item Windows 10 u 11 con PowerShell.
+  \item Python 3.11 o superior.
+  \item Docker Desktop con Docker Compose.
+  \item Ollama instalado y accesible localmente.
+  \item Carpeta de datos históricos suministrada junto a la entrega.
+\end{itemize}
+
+\section{Instalación automática recomendada}
+
+Desde la raíz del repositorio:
+
+\begin{lstlisting}[language=]
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\bootstrap.ps1 -ImportSource -DataPath ..\bundle\data
+\end{lstlisting}
+
+El comando comprueba versiones y dependencias, inicia Docker Desktop, MongoDB y
+Ollama cuando sea necesario, crea o valida el entorno virtual, descarga los
+modelos locales, importa explícitamente la fuente histórica, prepara
+\texttt{mip\_demo}, genera el estado demostrable mínimo, ejecuta la verificación
+completa y arranca la web.
+
+La preparación es idempotente: una segunda ejecución sin
+\texttt{-ImportSource} conserva la demostración existente y solo crea los
+elementos que falten. Cada etapa detiene el proceso inmediatamente ante un
+fallo y muestra su causa concreta.
+
+\begin{lstlisting}[language=]
+.\scripts\bootstrap.ps1
+\end{lstlisting}
+
+\section{Arranque habitual}
+
+\begin{lstlisting}[language=]
+.\scripts\start-demo.ps1 -Port 8010
+\end{lstlisting}
+
+La aplicación queda disponible en:
+
+\begin{center}
+\url{http://127.0.0.1:8010/}
+\end{center}
+
+El script impide arrancar sobre la base histórica, prepara la demostración si
+falta y detecta puertos ocupados. Si la aplicación correcta ya se encuentra
+activa, la reconoce y finaliza sin error.
+
+\section{Generación de una demostración}
+
+\begin{lstlisting}[language=]
+.\.venv\Scripts\mip.exe demo run --scenario normal `
+  --cycles 3 --products 20 --interval 2
+
+.\.venv\Scripts\mip.exe demo run --scenario mixed `
+  --products 40 --seed 2026
+\end{lstlisting}
+
+\section{Verificación}
+
+\begin{lstlisting}[language=]
+.\scripts\verify-fast.ps1
+.\scripts\verify-full.ps1
+\end{lstlisting}
+
+\texttt{verify-fast.ps1} compila el código, ejecuta las pruebas principales,
+comprueba la salud de la fuente y realiza la auditoría integrada.
+\texttt{verify-full.ps1} añade la suite completa y la evaluación técnica formal.
+Ambos scripts fijan explícitamente \texttt{mip\_demo}, comprueban la salud de
+MongoDB y preparan de forma idempotente las precondiciones necesarias.
+
+\section{Recuperación y diagnóstico}
+
+\begin{lstlisting}[language=]
+.\.venv\Scripts\mip.exe --uri mongodb://localhost:27017/mip_demo `
+  chat recover --stale-after 60
+
+.\.venv\Scripts\mip.exe --uri mongodb://localhost:27017/mip_demo `
+  semantic status
+\end{lstlisting}
+
+MongoDB y Ollama son dependencias locales independientes. Si Ollama no está
+disponible, el sistema conserva las rutas deterministas y devuelve respuestas
+controladas.
+
+\section{Entrega autocontenida}
+
+La entrega académica final incluye el código, la memoria, los siete archivos
+históricos JSONL y evidencias técnicas congeladas. Desde su carpeta raíz, la
+ruta documentada es:
+
+\begin{lstlisting}[language=]
+cd proyecto\industflow-analytics-starter
+.\scripts\bootstrap.ps1 -ImportSource -DataPath ..\..\bundle\data
+\end{lstlisting}
+
+El empaquetado genera un manifiesto, hashes SHA-256 y valida tanto la carpeta
+como el ZIP final. La suite completa no se repite durante el empaquetado; se
+conserva su única ejecución final como evidencia verificable.

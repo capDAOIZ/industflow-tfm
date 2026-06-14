@@ -1,0 +1,39 @@
+\begin{tikzpicture}[node distance=10mm and 13mm]
+  \node[tfmstore] (source) {Fuente histórica\\\texttt{mip}\\\scriptsize protegida};
+  \node[tfmbox,right=of source] (sim) {Simulador\\reproducible};
+  \node[tfmbox,right=of sim] (stream) {Ingesta incremental\\checkpoints y reintentos};
+  \node[tfmstore,right=of stream] (demo) {\texttt{mip\_demo*}\\\scriptsize datos y memoria};
+
+  \node[tfmbox,below=16mm of demo] (tools) {Herramientas analíticas\\read-only};
+  \node[tfmbox,left=of tools] (observer) {Observador\\hallazgos};
+  \node[tfmbox,left=of observer] (incidents) {Incidentes, investigación\\y planes};
+  \node[tfmbox,left=of incidents] (reports) {Informes y\\memoria auditable};
+
+  \node[tfmai,below=16mm of observer] (agent) {Ollama + LangChain\\planificación acotada};
+  \node[tfmbox,left=of agent] (api) {FastAPI\\chat persistente};
+  \node[tfmbox,left=of api] (ui) {Interfaz para\\usuarios no técnicos};
+
+  \draw[tfmarrow] (source)--node[tfmlabel,above]{perfil histórico}(sim);
+  \draw[tfmarrow] (sim)--node[tfmlabel,above]{eventos}(stream);
+  \draw[tfmarrow] (stream)--(demo);
+  \draw[tfmarrow] (demo)--(tools);
+  \draw[tfmarrow] (tools)--(observer);
+  \draw[tfmarrow] (observer)--(incidents);
+  \draw[tfmarrow] (incidents)--(reports);
+  \draw[tfmarrow] (ui)--(api);
+  \draw[tfmarrow] (api)--(agent);
+  \draw[tfmdashed] (agent)--node[tfmlabel,right]{selecciona capacidades}(tools);
+  \draw[tfmdashed] (reports.south)--(ui.north);
+
+  \begin{scope}[on background layer]
+    \node[draw=brand!35,rounded corners=6pt,fill=brand!3,
+      fit=(source)(sim)(stream)(demo),inner sep=7mm,
+      label={[tfmlabel]above:CAPA DE DATOS}] {};
+    \node[draw=brand!35,rounded corners=6pt,fill=brand!3,
+      fit=(tools)(observer)(incidents)(reports),inner sep=7mm,
+      label={[tfmlabel]above:INTELIGENCIA OPERATIVA}] {};
+    \node[draw=brand!35,rounded corners=6pt,fill=brand!3,
+      fit=(agent)(api)(ui),inner sep=7mm,
+      label={[tfmlabel]below:ACCESO Y EXPLICACIÓN}] {};
+  \end{scope}
+\end{tikzpicture}

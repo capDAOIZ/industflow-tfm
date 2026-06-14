@@ -1,0 +1,35 @@
+\chapter{Referencia operativa}
+
+\section{Endpoints principales}
+
+\begin{longtable}{L{0.45\textwidth}L{0.45\textwidth}}
+\caption{Selección de endpoints de la API.}\\
+\toprule
+\textbf{Endpoint} & \textbf{Finalidad}\\
+\midrule
+\endhead
+\path{GET /api/health} & Salud, base activa y política de escritura\\
+\path{POST /api/chat/sessions} & Crear sesión conversacional\\
+\path{POST /api/chat/sessions/{id}/messages} & Enviar pregunta persistente\\
+\path{GET /api/chat/runs/{id}} & Consultar progreso y respuesta\\
+\path{GET /api/incidents} & Listar incidentes operativos\\
+\path{POST /api/incidents/{id}/investigate} & Iniciar investigación consolidada\\
+\path{GET /api/workforce/summary} & Resumen de contexto laboral sintético\\
+\path{GET /api/action-plans} & Listar planes operativos\\
+\path{POST /api/action-plans/{id}/validate} & Revalidar una métrica\\
+\path{GET /api/audit} & Obtener auditoría integrada\\
+\bottomrule
+\end{longtable}
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[language=]
+.\.venv\Scripts\mip.exe tools
+.\.venv\Scripts\mip.exe audit
+.\.venv\Scripts\mip.exe demo status
+.\.venv\Scripts\mip.exe observe findings
+.\.venv\Scripts\mip.exe investigate next --no-llm
+.\.venv\Scripts\mip.exe report generate --type period
+.\.venv\Scripts\mip.exe semantic status
+.\.venv\Scripts\mip.exe evaluate full
+\end{lstlisting}

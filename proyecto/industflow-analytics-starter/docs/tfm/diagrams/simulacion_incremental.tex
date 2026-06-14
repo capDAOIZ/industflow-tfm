@@ -1,0 +1,19 @@
+\begin{tikzpicture}[node distance=9mm and 11mm]
+  \node[tfmstore] (history) {Muestra histórica\\estructurada};
+  \node[tfmbox,right=of history] (profile) {Perfil estadístico\\y plantillas BSON};
+  \node[tfmbox,right=of profile] (scenario) {Escenario + semilla\\reproducible};
+  \node[tfmbox,right=of scenario] (events) {Eventos sintéticos\\incrementales};
+  \node[tfmbox,below=16mm of events] (ingestor) {Ingestor\\idempotencia y reintentos};
+  \node[tfmstore,left=of ingestor] (demo) {\texttt{mip\_demo}\\datos extendidos};
+  \node[tfmbox,left=of demo] (checkpoint) {Checkpoints\\y dead letters};
+  \node[tfmbox,left=of checkpoint] (observer) {Observador ejecutado\\una vez por lote};
+
+  \draw[tfmarrow] (history)--(profile);
+  \draw[tfmarrow] (profile)--(scenario);
+  \draw[tfmarrow] (scenario)--(events);
+  \draw[tfmarrow] (events)--(ingestor);
+  \draw[tfmarrow] (ingestor)--(demo);
+  \draw[tfmarrow] (demo)--(checkpoint);
+  \draw[tfmarrow] (checkpoint)--(observer);
+  \draw[tfmdashed] (observer.north) -- ++(0,7mm) -| node[tfmlabel,near start,above]{nuevas señales}(scenario.south);
+\end{tikzpicture}

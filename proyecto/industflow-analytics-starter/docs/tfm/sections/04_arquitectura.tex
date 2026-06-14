@@ -1,0 +1,76 @@
+\chapter{Arquitectura del sistema}
+
+\section{Vista general}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{diagrams/arquitectura_general}}
+\caption{Arquitectura lógica de la solución.}
+\end{figure}
+
+\section{Flujo conversacional seguro}
+
+El acceso conversacional aplica varias barreras antes de consultar los datos.
+Las solicitudes conocidas siguen una ruta determinista; las nuevas se comparan
+con capacidades semánticas aprobadas y solo recurren a Ollama dentro de un
+contrato acotado. Una respuesta nunca se construye antes de validar el plan,
+ejecutar herramientas de solo lectura y persistir la evidencia resultante.
+
+\begin{center}
+\centering
+\resizebox{\textwidth}{!}{\input{diagrams/flujo_conversacional}}
+\captionof{figure}{Flujo de una consulta en lenguaje natural.}
+\end{center}
+
+\section{Ciclo de inteligencia operativa}
+
+El sistema transforma observaciones técnicas en elementos progresivamente más
+útiles para la toma de decisiones. Los hallazgos conservan la evidencia
+original; los incidentes relacionan únicamente señales compatibles; y las
+investigaciones y planes requieren validación humana antes de modificar su
+estado. Tras incorporar nuevos datos, las métricas pueden volver a comprobarse.
+
+\begin{center}
+\centering
+\resizebox{\textwidth}{!}{\input{diagrams/ciclo_operativo}}
+\captionof{figure}{Conversión de datos observados en acciones verificables.}
+\end{center}
+
+\section{Componentes}
+
+\begin{description}[leftmargin=3.8cm,style=nextline]
+  \item[MongoDB 7] Almacena fuente histórica, demostración, eventos y memoria.
+  \item[Motor analítico] Expone herramientas tipadas, limitadas y de solo lectura.
+  \item[Observador] Ejecuta análisis periódicos y deduplica hallazgos.
+  \item[Incident Intelligence] Agrupa correlaciones fuertes de manera determinista.
+  \item[Ollama y LangChain] Interpretan preguntas y explican hechos localmente.
+  \item[FastAPI] Expone endpoints, interfaz estática y ciclo de vida del trabajador.
+  \item[Trabajador local] Reclama ejecuciones persistidas mediante leases recuperables.
+  \item[Simulador] Genera eventos sintéticos compatibles con la muestra histórica.
+\end{description}
+
+\section{Persistencia y auditabilidad}
+
+Cada capa almacena sus contratos y referencias. Las conversaciones conservan
+pregunta, plan, ruta de resolución, herramientas, parámetros, resultados y
+modelo. Los hallazgos mantienen evidencia original; los incidentes no modifican
+los hallazgos vinculados; los informes y planes completados incluyen hashes de
+integridad verificables.
+
+\section{Frontera de escritura}
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.94\textwidth}{!}{\input{diagrams/frontera_escritura}}
+\caption{Política centralizada de lectura y escritura.}
+\end{figure}
+
+La frontera diferencia responsabilidades de forma explícita. Las herramientas
+analíticas pueden leer la muestra histórica, pero no modificarla. La API, el
+chat, el observador y la memoria escriben únicamente en bases de demostración.
+La copia inicial conserva el perfil histórico para construir escenarios
+comparables, mientras que cualquier nueva actividad queda aislada de la fuente.
+
+Esta política se aplica en una función compartida, por lo que no depende de que
+cada módulo recuerde implementar su propia comprobación. Ante una base no
+autorizada, la operación se rechaza antes de persistir cambios.

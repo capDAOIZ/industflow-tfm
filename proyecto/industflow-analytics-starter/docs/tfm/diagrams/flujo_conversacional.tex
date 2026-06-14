@@ -1,0 +1,30 @@
+\begin{tikzpicture}[node distance=8mm and 11mm]
+  \node[tfmbox] (question) {Pregunta + contexto};
+  \node[tfmdecision,right=of question] (security) {¿Solicitud\\segura?};
+  \node[tfmbox,right=of security] (route) {Ruta determinista\\y búsqueda semántica};
+  \node[tfmdecision,right=of route] (confidence) {¿Confianza\\suficiente?};
+
+  \node[tfmai,below=16mm of confidence] (ollama) {Ollama acotado\\con candidatos};
+  \node[tfmbox,left=of ollama] (plan) {Plan estructurado\\máximo 3 herramientas};
+  \node[tfmbox,left=of plan] (validate) {Validación de contrato\\y parámetros};
+  \node[tfmbox,left=of validate] (execute) {Herramientas\\read-only};
+
+  \node[tfmbox,below=16mm of execute] (verify) {Verificación numérica\\y persistencia};
+  \node[tfmai,right=of verify] (explain) {Explicación basada\\en hechos};
+  \node[tfmbox,right=of explain] (answer) {Respuesta, limitaciones\\y evidencia};
+  \node[tfmbox,above=13mm of security,fill=red!5,draw=red!55] (reject) {Rechazo controlado\\sin herramientas};
+
+  \draw[tfmarrow] (question)--(security);
+  \draw[tfmarrow] (security)--node[tfmlabel,above]{sí}(route);
+  \draw[tfmarrow] (security)--node[tfmlabel,left]{no}(reject);
+  \draw[tfmarrow] (route)--(confidence);
+  \draw[tfmarrow] (confidence)--node[tfmlabel,right]{media}(ollama);
+  \draw[tfmarrow] (confidence.south west)--node[tfmlabel,above]{alta}(plan.north east);
+  \draw[tfmarrow] (ollama)--(plan);
+  \draw[tfmarrow] (plan)--(validate);
+  \draw[tfmarrow] (validate)--(execute);
+  \draw[tfmarrow] (execute)--(verify);
+  \draw[tfmarrow] (verify)--(explain);
+  \draw[tfmarrow] (explain)--(answer);
+  \draw[tfmdashed] (confidence.east) -- ++(8mm,0) |- node[tfmlabel,near start,right]{baja: aclarar}(answer.east);
+\end{tikzpicture}

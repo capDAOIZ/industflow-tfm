@@ -1,0 +1,91 @@
+\chapter{Implementación}
+
+\section{Modelo y calidad de datos}
+
+La muestra contiene productos serializados, pasos de fabricación, historial de
+defectos, turnos, líneas, estaciones y códigos de defecto. Antes de calcular
+indicadores se definieron reglas explícitas de elegibilidad y relaciones
+canónicas. Se preservan las anomalías de calidad como advertencias, evitando
+descartar silenciosamente información.
+
+\section{Herramientas analíticas}
+
+El registro analítico proporciona capacidades tipadas con validación de fechas,
+dimensiones, identificadores, muestras mínimas y límites de resultados.
+Entre las principales métricas se encuentran:
+
+\begin{itemize}[leftmargin=*]
+  \item pérdidas de producción por defecto, producto o estación;
+  \item cumplimiento y producción de turnos;
+  \item fallos, retrabajo y anomalías de tiempo de ciclo;
+  \item first-pass yield y volumen de producción;
+  \item proxy de tiempo de parada;
+  \item comparaciones de contexto laboral sintético e intervenciones.
+\end{itemize}
+
+\section{Observación e Incident Intelligence}
+
+El observador calcula una huella estable de la fuente y evita repetir análisis
+cuando no existen cambios. Los resultados que superan umbrales explícitos se
+convierten en hallazgos persistentes y deduplicados. Incident Intelligence
+agrupa automáticamente únicamente correlaciones fuertes, por ejemplo señales de
+fallo, retrabajo y ciclo que coinciden en estación y operación. Las relaciones
+débiles permanecen como sugerencias no confirmadas.
+
+\section{Investigaciones y planes operativos}
+
+Una investigación amplía un hallazgo o incidente mediante un máximo controlado
+de herramientas aprobadas. Su salida distingue hechos, hipótesis y limitaciones.
+Los planes operativos convierten recomendaciones en objetivos, responsables
+funcionales, listas de validación, métricas baseline y criterios medibles. La
+creación y el cierre requieren confirmación humana.
+
+\section{Asistente conversacional}
+
+Las preguntas conocidas usan una ruta determinista rápida. Las formulaciones
+nuevas se comparan con un catálogo semántico local basado en
+\texttt{nomic-embed-text}. Las preguntas ambiguas pueden pasar a Qwen con
+candidatos ya acotados. El modelo principal es \texttt{qwen2.5:3b}; se utiliza
+\texttt{qwen2.5:1.5b} como respaldo y un resolver determinista como último
+fallback.
+
+Las sesiones y ejecuciones se persisten. El trabajador local reclama cada
+ejecución atómicamente, utiliza leases y puede recuperar trabajos interrumpidos
+sin duplicar respuestas o llamadas de herramientas.
+
+\section{Simulación incremental}
+
+La conexión continua se demuestra mediante eventos sintéticos reproducibles.
+El simulador calcula un perfil histórico y reutiliza documentos reales como
+plantillas para preservar estructura, tipos BSON, relaciones y rangos. Los
+escenarios incluyen producción normal, picos de defectos, ralentización de
+estaciones, bajo rendimiento de turno, escenarios mixtos y contexto laboral
+sintético.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{diagrams/simulacion_incremental}}
+\caption{Flujo de la demostración incremental reproducible.}
+\end{figure}
+
+\section{Interfaz para usuarios no técnicos}
+
+La aplicación web organiza el sistema en cuatro áreas:
+\textit{Ask}, \textit{Priority}, \textit{Auditable Memory} y
+\textit{Workforce Context}. La evidencia técnica permanece disponible bajo
+desplegables, pero la primera vista prioriza conclusiones, métricas, tablas,
+gráficos, limitaciones y siguientes acciones.
+
+\clearpage
+\begin{figure}[ht]
+\centering
+\resizebox{0.88\textwidth}{!}{\input{diagrams/mapa_funcional}}
+\caption{Mapa funcional de las vistas principales.}
+\end{figure}
+
+Las cuatro vistas no representan aplicaciones independientes. Comparten la
+misma evidencia y permiten recorrer el ciclo completo desde una pregunta o
+señal hasta su investigación y seguimiento. \textit{Ask} reduce la barrera de
+acceso; \textit{Priority} concentra la atención; \textit{Auditable Memory}
+preserva decisiones y resultados; y \textit{Workforce Context} demuestra cómo
+incorporar contexto humano con límites éticos explícitos.

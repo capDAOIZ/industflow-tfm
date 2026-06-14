@@ -1,0 +1,52 @@
+\chapter{Introducción}
+
+\section{Contexto}
+
+Las plataformas de digitalización industrial recopilan grandes cantidades de
+información sobre productos, operaciones, estaciones, turnos, tiempos, defectos
+y reintentos. Sin embargo, disponer de datos estructurados no garantiza que
+estos sean accesibles para responsables de producción, calidad o mantenimiento.
+Con frecuencia, extraer conclusiones exige paneles predefinidos, conocimiento
+del esquema de datos o análisis manual.
+
+El documento inicial ``AI to digitalization system'' propone evolucionar una
+plataforma de ejecución de flujos hacia una capa persistente de inteligencia de
+producción. Esta capa debe observar datos continuamente, detectar patrones,
+anomalías y cuellos de botella, generar informes y recomendaciones y permitir
+consultas en lenguaje natural para usuarios no técnicos.
+
+\section{Problema}
+
+El reto no consiste únicamente en incorporar un modelo de lenguaje. Un modelo
+con acceso directo a una base industrial podría generar consultas incorrectas,
+costosas o destructivas, además de inventar explicaciones. También debe
+resolverse la ausencia de una conexión real con una fábrica durante el
+desarrollo académico y conservar la trazabilidad necesaria para justificar cada
+resultado.
+
+\section{Objetivo general}
+
+Diseñar e implementar una prueba de concepto local, segura y auditable que
+convierta una muestra histórica industrial en un sistema de inteligencia de
+producción accesible mediante lenguaje natural.
+
+\section{Objetivos específicos}
+
+\begin{itemize}[leftmargin=*]
+  \item Definir contratos de calidad y métricas industriales verificables.
+  \item Implementar herramientas analíticas registradas y de solo lectura.
+  \item Observar cambios y persistir hallazgos priorizados.
+  \item Consolidar hallazgos relacionados en incidentes operativos.
+  \item Generar investigaciones, informes y planes operativos trazables.
+  \item Ofrecer consultas conversacionales en inglés y español.
+  \item Simular una fuente incremental continua sin modificar la muestra original.
+  \item Evaluar seguridad, fidelidad numérica, estabilidad y rendimiento.
+\end{itemize}
+
+\section{Alcance}
+
+El sistema es una demostración académica completa, ejecutada localmente y
+preparada para trabajar con datos sintéticos e históricos. No se conecta a una
+empresa real, no ejecuta cambios sobre producción y no incluye autenticación,
+roles empresariales ni notificaciones. Estas decisiones limitan el alcance, pero
+permiten evaluar de forma responsable la arquitectura analítica y conversacional.

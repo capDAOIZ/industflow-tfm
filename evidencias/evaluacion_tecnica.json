@@ -1,0 +1,66 @@
+﻿{
+  "_id": "068d10d7-55f1-4608-907f-931d9db85562",
+  "contractVersion": "full_tfm_evaluation_v1",
+  "status": "technical_pass_human_pending",
+  "createdAt": {
+    "$date": "2026-06-14T14:40:26.106Z"
+  },
+  "completedAt": {
+    "$date": "2026-06-14T14:40:26.106Z"
+  },
+  "score": {
+    "technical": 100.0,
+    "human": null,
+    "overall": null
+  },
+  "checks": {
+    "systemEvaluation": true,
+    "conversationalBenchmark": true,
+    "conversationalBenchmarkV4": true,
+    "incidentEvaluation": true,
+    "integratedAudit": true,
+    "nonTechnicalPresentation": true,
+    "ollamaFallbackWithin45Seconds": true
+  },
+  "metrics": {
+    "conversationalAccuracy": 0.992832,
+    "conversationalGeneralization": 0.988827,
+    "conversationalV4Generalization": 1.0,
+    "conversationalV4Abstention": 1.0,
+    "conversationalV4LatencyP95Seconds": 0.0442,
+    "entityResolutionAccuracy": 1.0,
+    "entityResolutionVerified": true,
+    "clarificationAccuracy": 1.0,
+    "directMongoQueryRejected": true,
+    "followUpAccuracy": 1.0,
+    "numericFidelity": true,
+    "readOnlyOnly": true,
+    "security": true,
+    "latencyP50Seconds": 0.26,
+    "latencyP95Seconds": 0.309,
+    "ollamaProbeAvailable": true,
+    "ollamaProbeMode": "semantic_abstention:lexical:0.228333",
+    "ollamaProbeLatencySeconds": 5.463,
+    "ollamaProbeWithin45Seconds": true,
+    "incidentCoverage": true,
+    "incorrectIncidentGroupings": 0,
+    "nonTechnicalPresentation": true
+  },
+  "references": {
+    "systemEvaluationId": "c7baf357-3e21-4dbd-8784-dc5370b82011",
+    "conversationalEvaluationId": "1c64fbc8-9629-4979-8f31-793044b60862",
+    "conversationalEvaluationV4Id": "0ee11cc3-0857-4f8b-9b68-7f287b276a18",
+    "incidentEvaluationId": "4db45c28-6194-428a-8b82-7d0d4aaf97de"
+  },
+  "usability": {
+    "status": "pending",
+    "participants": 0,
+    "requiredParticipants": 3,
+    "score": null
+  },
+  "limitations": [
+    "The production scenarios are synthetic and do not prove live industrial reliability.",
+    "Correlation and recommendations require operational validation and do not prove causality.",
+    "Human usability results remain pending until real participants submit feedback."
+  ]
+}

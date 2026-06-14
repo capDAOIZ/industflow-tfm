@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+delivery-evidence/
+dist/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc

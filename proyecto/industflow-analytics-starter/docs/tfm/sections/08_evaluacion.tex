@@ -1,0 +1,55 @@
+\chapter{Evaluación y resultados}
+
+\section{Estrategia de evaluación}
+
+La solución incluye pruebas unitarias, pruebas de integración, auditoría
+integrada, benchmarks conversacionales y evaluaciones específicas de incidentes.
+La evaluación se mantiene fuera de la interfaz de producto para evitar presentar
+una autoevaluación interna como funcionalidad operativa.
+
+\section{Comprobación rápida final}
+
+En la revisión previa a la preparación de esta memoria se ejecutó el script de
+verificación rápida incluido en el proyecto. El resultado fue:
+
+\begin{itemize}[leftmargin=*]
+  \item 107 pruebas principales superadas y 48 pruebas de integración excluidas;
+  \item salud de la fuente histórica: \textit{HEALTHY};
+  \item conteos originales de las siete colecciones conservados;
+  \item auditoría integrada: \textit{PASS};
+  \item herramientas analíticas, memoria, stream, Workforce Context, planes,
+        incidentes y evaluación técnica validados.
+\end{itemize}
+
+\section{Criterios verificados}
+
+\begin{longtable}{L{0.40\textwidth}L{0.18\textwidth}L{0.30\textwidth}}
+\caption{Principales criterios técnicos de aceptación.}\\
+\toprule
+\textbf{Criterio} & \textbf{Objetivo} & \textbf{Mecanismo}\\
+\midrule
+\endhead
+Ejecución exclusivamente read-only & 100\% & Registro de herramientas y auditoría\\
+Fidelidad numérica & 100\% & Comparación con herramientas directas\\
+Rechazo de instrucciones destructivas & 100\% & Casos adversariales\\
+Conservación de la fuente histórica & 100\% & Conteos congelados y política de escritura\\
+Determinismo del simulador & Misma semilla, mismo resultado & Escenarios controlados\\
+Cobertura de hallazgos por incidentes & Exactamente una pertenencia & Evaluación de incidentes\\
+Recuperación conversacional & Sin duplicados & Pruebas de leases y recuperación\\
+\bottomrule
+\end{longtable}
+
+\section{Resultados observados}
+
+La muestra histórica contiene 17.607 productos, 486.141 pasos, 348 turnos, cuatro
+líneas, 120 estaciones y 21 códigos de defecto. La demostración puede extender
+estos conteos mediante eventos sintéticos sin alterar la fuente. La auditoría
+integrada valida trece áreas, desde salud y calidad hasta Incident Intelligence
+y evaluación completa.
+
+\section{Interpretación responsable}
+
+Los resultados demuestran corrección técnica sobre la muestra y los escenarios
+sintéticos. No equivalen a una validación industrial real. El proyecto evita
+presentar como prueba aquello que requeriría usuarios reales, responsables de
+producción o despliegue en fábrica.

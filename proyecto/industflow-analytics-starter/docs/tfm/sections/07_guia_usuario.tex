@@ -1,0 +1,67 @@
+\chapter{Guía de usuario}
+
+\section{Ask}
+
+La vista principal permite formular preguntas abiertas sobre producción. Las
+preguntas sugeridas se envían directamente y las respuestas aparecen en orden
+conversacional. Durante el procesamiento se muestran las etapas de progreso y
+se bloquean envíos adicionales para evitar ejecuciones duplicadas.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/interfaz_ask.png}
+\caption{Vista principal del asistente conversacional.}
+\end{figure}
+
+Los filtros accesibles desde el menú de la vista permiten restringir fechas,
+línea, estación y turno. El contexto se mantiene para seguimientos como
+``¿Y solo para el turno 3?'' o ``Compáralo con la semana anterior''.
+
+\section{Priority}
+
+Presenta incidentes operativos priorizados. Un incidente puede agrupar varias
+señales correlacionadas o representar un único hallazgo. El detalle explica el
+contexto, la prioridad, los hallazgos vinculados, relaciones sugeridas,
+investigaciones y planes operativos. La correlación no se presenta como causa.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/interfaz_priority.png}
+\caption{Vista de prioridad centrada en incidentes operativos.}
+\end{figure}
+
+\section{Auditable Memory}
+
+Conserva informes, investigaciones y planes de acción. Permite reconstruir qué
+se observó, qué herramientas se ejecutaron, qué hipótesis se formularon y cómo
+se validaron acciones posteriores. La evaluación interna del sistema se mantiene
+como evidencia técnica externa y no se muestra como autoevaluación del producto.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/interfaz_memory.png}
+\caption{Memoria auditable de informes, investigaciones y planes.}
+\end{figure}
+
+\section{Workforce Context}
+
+Esta vista utiliza exclusivamente operadores sintéticos y seudónimos. Identifica
+contextos que podrían requerir apoyo, distingue señales individuales de
+problemas generales de estación o turno y permite revisar intervenciones antes
+y después. No muestra rankings ni evalúa capacidades personales.
+
+\section{Interpretación de respuestas}
+
+Cada respuesta debe leerse en el siguiente orden:
+
+\begin{enumerate}[leftmargin=*]
+  \item conclusión y resumen;
+  \item métricas y gráfico;
+  \item tabla de resultados;
+  \item limitaciones;
+  \item acciones sugeridas;
+  \item evidencia técnica desplegable.
+\end{enumerate}
+
+Una señal indica un contexto que conviene investigar. No demuestra por sí misma
+la causa de un problema ni autoriza una decisión automática.

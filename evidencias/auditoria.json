@@ -1,0 +1,135 @@
+﻿{
+  "ok": true,
+  "checks": [
+    {
+      "name": "step_1_health",
+      "ok": true,
+      "detail": "demo counts preserve or extend the historical baseline"
+    },
+    {
+      "name": "step_2_quality",
+      "ok": true,
+      "detail": "no structural errors"
+    },
+    {
+      "name": "step_3_tool:analytical_query",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:production_loss_ranking",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:shift_performance",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:first_pass_yield",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:production_output",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:downtime_proxy",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:step_failure_ranking",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:step_rework_rate",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:cycle_time_anomalies",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:operator_context_performance",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:operator_station_comparison",
+      "ok": true,
+      "detail": "rows=3; readOnly=True"
+    },
+    {
+      "name": "step_3_tool:intervention_follow_up",
+      "ok": true,
+      "detail": "rows=1; readOnly=True"
+    },
+    {
+      "name": "step_3_limits",
+      "ok": true,
+      "detail": "invalid limit rejected"
+    },
+    {
+      "name": "step_3_contract",
+      "ok": true,
+      "detail": "unknown parameter rejected"
+    },
+    {
+      "name": "step_4_observer_memory",
+      "ok": true,
+      "detail": "checkpoints=1; runs=9; findings=87"
+    },
+    {
+      "name": "step_5_investigation_memory",
+      "ok": true,
+      "detail": "investigations=3; invalid=[]"
+    },
+    {
+      "name": "step_6_report_reconstruction",
+      "ok": true,
+      "detail": "reports=1; invalid=[]"
+    },
+    {
+      "name": "step_7_controlled_nl_trace",
+      "ok": true,
+      "detail": "contract=controlled_nl_v1; persistedQuestions=9; invalid=[]"
+    },
+    {
+      "name": "step_8_evaluation_memory",
+      "ok": true,
+      "detail": "evaluations=20; invalid=[]; latestStatus=passed; feedback=0"
+    },
+    {
+      "name": "step_9_incremental_ingestion",
+      "ok": true,
+      "detail": "contract=incremental_event_v1; latestStatus=completed; checkpoints=6; pending=0; deadLetters=0"
+    },
+    {
+      "name": "step_10_workforce_context",
+      "ok": true,
+      "detail": "database=mip_demo; documents=9331; invalid=[]"
+    },
+    {
+      "name": "step_11_action_plans",
+      "ok": true,
+      "detail": "contract=action_plan_v1; plans=1; invalid=[]"
+    },
+    {
+      "name": "step_12_incident_intelligence",
+      "ok": true,
+      "detail": "incidents=72; findings=87; applicable=True; uniqueMembership=True; invalid=[]"
+    },
+    {
+      "name": "step_13_full_tfm_evaluation",
+      "ok": true,
+      "detail": "evaluations=18; invalid=[]"
+    }
+  ]
+}

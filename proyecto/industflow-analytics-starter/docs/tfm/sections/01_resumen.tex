@@ -1,0 +1,29 @@
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+Este proyecto desarrolla una prueba de concepto local de inteligencia de
+producción asistida por inteligencia artificial. La solución parte de una
+muestra histórica industrial almacenada en MongoDB y la transforma en un
+sistema persistente capaz de analizar datos, detectar señales operativas,
+agruparlas en incidentes, generar investigaciones e informes auditables y
+permitir consultas mediante lenguaje natural.
+
+La arquitectura aplica una separación estricta entre razonamiento y ejecución.
+Los modelos locales de Ollama, orquestados mediante LangChain, pueden interpretar
+preguntas y explicar resultados, pero no pueden generar ni ejecutar consultas
+MongoDB libres. Toda consulta analítica se resuelve mediante herramientas
+registradas, validadas y de solo lectura. La base histórica \texttt{mip} se
+mantiene protegida, mientras que la simulación continua y la memoria operativa
+se almacenan exclusivamente en bases \texttt{mip\_demo*}.
+
+La solución incorpora un simulador reproducible basado en el perfil estadístico
+de la muestra, una interfaz web dirigida a usuarios no técnicos, recuperación de
+conversaciones persistentes, contexto laboral exclusivamente sintético y
+seudónimo, planes operativos verificables y una evaluación técnica reproducible.
+El resultado demuestra la viabilidad de convertir datos industriales
+estructurados en apoyo a decisiones comprensible, trazable y seguro, sin
+pretender sustituir la validación de especialistas ni afirmar causalidades no
+demostradas.
+
+\textbf{Palabras clave:} inteligencia artificial local, producción industrial,
+MongoDB, Ollama, LangChain, lenguaje natural, trazabilidad, analítica de datos.

@@ -1,0 +1,38 @@
+\chapter{Conclusiones y trabajo futuro}
+
+\section{Conclusiones}
+
+El proyecto demuestra que es posible evolucionar una muestra industrial
+estructurada hacia una capa local de inteligencia de producción sin conceder
+control directo de la base de datos a un modelo de lenguaje. La combinación de
+contratos de datos, herramientas de solo lectura, observación persistente,
+memoria auditable y acceso conversacional permite reducir la barrera técnica sin
+sacrificar trazabilidad.
+
+La aportación principal no es una funcionalidad aislada de IA, sino una
+arquitectura completa que separa interpretación, ejecución y evidencia. El
+sistema continúa siendo útil cuando Ollama no está disponible, conserva la
+fuente histórica, admite una demostración incremental reproducible y comunica
+de forma explícita sus limitaciones.
+
+\section{Cumplimiento del objetivo}
+
+Se han cubierto los objetivos del documento inicial: análisis continuo,
+detección de señales, correlación conservadora, generación de informes y
+recomendaciones y acceso en lenguaje natural. La implementación local con Ollama
+y LangChain se ha realizado manteniendo una frontera de seguridad más estricta
+que la generación libre de consultas.
+
+\section{Trabajo futuro}
+
+\begin{itemize}[leftmargin=*]
+  \item Sustituir el simulador por un adaptador incremental real de solo lectura.
+  \item Incorporar autenticación, roles y permisos empresariales.
+  \item Validar métricas y umbrales con responsables de producción.
+  \item Añadir monitorización, alertas y despliegue controlado.
+  \item Mejorar la traducción del vocabulario industrial específico.
+  \item Evaluar usabilidad con usuarios no técnicos reales cuando sea viable.
+\end{itemize}
+
+Estas ampliaciones no requieren sustituir la arquitectura central, sino conectar
+nuevas fuentes y controles alrededor de contratos ya definidos.

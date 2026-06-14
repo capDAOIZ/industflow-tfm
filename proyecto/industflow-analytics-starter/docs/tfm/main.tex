@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,calc,backgrounds}
+
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm}
+\definecolor{brand}{HTML}{116B73}
+\definecolor{ink}{HTML}{17272C}
+\definecolor{soft}{HTML}{F2F6F6}
+\definecolor{codebg}{HTML}{F5F7F7}
+\definecolor{codeborder}{HTML}{D8E1E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=brand,
+  urlcolor=brand,
+  citecolor=brand,
+  pdftitle={Sistema local de inteligencia de producción asistido por IA},
+  pdfauthor={Mario Garrido Martín}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Sistema local de inteligencia de producción asistido por IA}
+\fancyhead[R]{Mario Garrido Martín}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{ink}}
+  {\fontsize{13}{15}\selectfont\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {8pt}
+  {\Huge}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+
+\lstdefinestyle{terminal}{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeborder},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false
+}
+\lstset{style=terminal}
+
+\newcommand{\projecttitle}{Sistema local de inteligencia de producción asistido por IA}
+\newcommand{\projectsubtitle}{Análisis continuo, lenguaje natural y trazabilidad auditable}
+\newcommand{\studentname}{Mario Garrido Martín}
+\newcommand{\institution}{Euroformac FP}
+\newcommand{\programme}{Máster de Formación Profesional en Inteligencia Artificial y Big Data}
+\newcommand{\academicyear}{Curso 2025--2026}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\tikzset{
+  tfmbox/.style={draw=brand,rounded corners=3pt,very thick,fill=soft,
+    minimum width=3.2cm,minimum height=1cm,align=center,font=\small},
+  tfmstore/.style={tfmbox,cylinder,shape border rotate=90,aspect=0.25,
+    minimum height=1.35cm},
+  tfmai/.style={tfmbox,draw=ink,fill=brand!10},
+  tfmdecision/.style={diamond,draw=brand,very thick,fill=soft,
+    minimum width=2.7cm,minimum height=1.4cm,align=center,font=\small},
+  tfmarrow/.style={-{Latex[length=2.4mm]},very thick,color=ink},
+  tfmdashed/.style={-{Latex[length=2.4mm]},thick,dashed,color=brand},
+  tfmlabel/.style={font=\scriptsize\bfseries,color=brand,align=center}
+}
+
+\begin{document}
+\pagenumbering{gobble}
+\input{sections/00_portada}
+\clearpage
+\pagenumbering{roman}
+\input{sections/01_resumen}
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+\input{sections/02_introduccion}
+\input{sections/03_requisitos}
+\input{sections/04_arquitectura}
+\input{sections/05_implementacion}
+\input{sections/06_instalacion}
+\input{sections/07_guia_usuario}
+\input{sections/08_evaluacion}
+\input{sections/09_limitaciones}
+\input{sections/10_conclusiones}
+
+\appendix
+\input{sections/A_estructura}
+\input{sections/B_api_cli}
+\input{sections/C_trazabilidad}
+
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{bibliography}
+\end{document}

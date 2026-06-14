@@ -1,0 +1,61 @@
+\chapter{Requisitos y decisiones de diseño}
+
+\section{Requisitos derivados del documento inicial}
+
+\begin{longtable}{L{0.28\textwidth}L{0.34\textwidth}L{0.28\textwidth}}
+\caption{Trazabilidad de requisitos principales.}\\
+\toprule
+\textbf{Necesidad} & \textbf{Interpretación técnica} & \textbf{Implementación}\\
+\midrule
+\endhead
+Análisis continuo & Observar cambios sin depender de preguntas manuales &
+Observador persistente, checkpoints e ingesta incremental\\
+Patrones, anomalías y cuellos de botella & Métricas y umbrales explícitos &
+Herramientas analíticas y hallazgos estructurados\\
+Correlación entre tiempo, procesos y trabajadores & Relacionar señales sin
+afirmar causas & Incident Intelligence y Workforce Context sintético\\
+Informes y recomendaciones & Memoria reconstruible y acciones medibles &
+Informes con hash y planes operativos verificables\\
+Lenguaje natural & Acceso para usuarios no técnicos & Chat seguro con contexto,
+Ollama, LangChain y recuperación semántica\\
+Consultas validadas y auditables & Separar interpretación y ejecución &
+Registro cerrado de herramientas de solo lectura\\
+Implementación local & Privacidad y ausencia de coste cloud & MongoDB, Ollama y
+modelos locales\\
+\bottomrule
+\end{longtable}
+
+\section{Decisiones fundamentales}
+
+\subsection{No ejecutar MongoDB generado por el modelo}
+
+Aunque el documento inicial permite traducir lenguaje natural a consultas
+MongoDB validadas, se adopta una frontera más conservadora. El modelo produce
+planes estructurados y selecciona capacidades, pero la ejecución se delega
+únicamente a herramientas registradas. Esta decisión mejora la seguridad, la
+reproducibilidad y la fidelidad numérica.
+
+\subsection{Separación entre fuente y demostración}
+
+\texttt{mip} representa la muestra histórica y se considera inmutable durante
+la operación normal. \texttt{mip\_demo*} contiene la copia de demostración, los
+eventos sintéticos y toda la memoria operativa. La única escritura permitida
+sobre \texttt{mip} es una importación explícitamente confirmada.
+
+\subsection{IA como apoyo, no como autoridad}
+
+Ollama puede interpretar preguntas y redactar explicaciones a partir de hechos
+verificados. Las métricas, prioridades, correlaciones y estados autoritativos se
+calculan mediante lógica determinista. El sistema separa hechos, hipótesis y
+limitaciones y evita afirmar causalidad.
+
+\section{Requisitos no funcionales}
+
+\begin{itemize}[leftmargin=*]
+  \item Funcionamiento completamente local y sin servicios cloud obligatorios.
+  \item Conservación de evidencia y trazas de herramientas.
+  \item Recuperación de ejecuciones conversacionales tras reinicios.
+  \item Interfaz comprensible y responsive para usuarios no técnicos.
+  \item Reproducibilidad mediante semillas, scripts y evaluaciones automáticas.
+  \item Protección de privacidad en cualquier análisis de contexto laboral.
+\end{itemize}

@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.uv-cache/
+uv.lock
+dist/
+delivery-evidence/
+docs/tfm/*.aux
+docs/tfm/*.bbl
+docs/tfm/*.blg
+docs/tfm/*.log
+docs/tfm/*.lof
+docs/tfm/*.lot
+docs/tfm/*.out
+docs/tfm/*.toc
+docs/tfm/*.pdf
+docs/tfm/compile-*.log
+docs/tfm/review/
+
+# Never commit the data drop or any artifact derived from it.
+data/*.jsonl
+data/*.json
+schema.json
+field_docs.json
+alias_map.json

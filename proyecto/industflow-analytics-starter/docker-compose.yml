@@ -1,0 +1,19 @@
+name: industflow-analytics-starter
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: industflow-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - industflow_mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 30s
+      retries: 20
+
+volumes:
+  industflow_mongodb_data:
